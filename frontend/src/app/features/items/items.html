@@ -408,6 +408,9 @@
         <strong>{{ item.name }}</strong> will be marked inactive. Its stock movement history will
         be preserved.
       </p>
+      @if (deleteError()) {
+        <div class="alert alert-danger py-2" role="alert">{{ deleteError() }}</div>
+      }
       <div class="dialog-actions">
         <button class="btn btn-outline-secondary" type="button" (click)="cancelDelete()">
           Cancel

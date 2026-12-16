@@ -1,7 +1,16 @@
+
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { BehaviorSubject, Observable, catchError, finalize, map, tap, throwError } from 'rxjs';
+import {
+  BehaviorSubject,
+  Observable,
+  catchError,
+  finalize,
+  map,
+  tap,
+  throwError,
+} from 'rxjs';
 
 import { ApiClient } from '../../core/api/api-client';
 import { InventoryItem, NewInventoryItem } from './item.model';
@@ -76,9 +85,14 @@ export class ItemsService {
   }
 
   addItem(item: NewInventoryItem): Observable<InventoryItem> {
-    return this.api.post<ApiItem, ApiItemRequest>('items', this.toBackend(item)).pipe(
+    return this.api.post<ApiItem, ApiItemRequest>(
+      'items',
+      this.toBackend(item),
+    ).pipe(
       map((saved) => this.toFrontend(saved)),
-      tap((saved) => this.itemsSubject.next([...this.itemsSubject.value, saved])),
+      tap((saved) =>
+        this.itemsSubject.next([...this.itemsSubject.value, saved]),
+      ),
       catchError((error: unknown) => this.handleError(error, item.sku)),
     );
   }
